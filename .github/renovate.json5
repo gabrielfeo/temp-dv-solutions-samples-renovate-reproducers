@@ -1,0 +1,66 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+  ],
+  "packageRules": [
+    {
+      // Ignore major wrapper updates in samples for specific Gradle version ranges, e.g. 7.x
+      "matchManagers": ["gradle-wrapper"],
+      "matchFileNames": ["sample-projects/gradle/**"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false,
+    },
+    {
+      // Ignore major/minor wrapper updates in samples for specific Maven version ranges, e.g. 3.8.x
+      "matchManagers": ["maven-wrapper"],
+      "matchFileNames": ["sample-projects/maven/**"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false,
+    },
+    {
+      // Limit org.junit dependencies to 5.x in Gradle and Maven sample projects where JDK version < 17
+      "matchPackageNames": ["/^org\\.junit[.:]/"],
+      "matchFileNames": [
+        "/^sample-projects\\/gradle\\/[5678]/",
+        "/^sample-projects\\/maven\\/3/",
+      ],
+      "allowedVersions": "<6.0.0",
+    },
+    {
+      "matchFileNames": ["sample-projects/gradle/**"],
+      "groupName": "Gradle sample-projects dependencies",
+      "groupSlug": "gradle-sample-projects",
+    },
+    {
+      "matchFileNames": ["sample-projects/maven/**"],
+      "groupName": "Maven sample-projects dependencies",
+      "groupSlug": "maven-sample-projects",
+    },
+    {
+      "matchFileNames": ["dv-instance-monitor/**"],
+      "groupName": "dv-instance-monitor dependencies",
+      "groupSlug": "dv-instance-monitor",
+    },
+    {
+      "matchManagers": ["maven"],
+      "groupName": "Maven dependencies"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchManagers": ["gradle"],
+      "groupName": "Gradle dependencies"
+    },
+    {
+      "matchManagers": ["gradle-wrapper"],
+      "groupName": "Gradle wrappers"
+    },
+    {
+      "matchManagers": ["npm"],
+      "groupName": "npm dependencies"
+    }
+  ]
+}
